@@ -53,9 +53,9 @@ describe('firstImage', () => {
     expect(firstImage(row({ images: ['/a.webp', '/b.webp'] }))).toBe('/a.webp');
   });
 
-  it('falls back to image_url, and returns null when neither is set', () => {
+  it('falls back to image_url, then to the shared solar placeholder instead of an empty white frame', () => {
     expect(firstImage(row({ image_url: '/legacy.webp' }))).toBe('/legacy.webp');
-    expect(firstImage(row())).toBeNull();
+    expect(firstImage(row())).toBe('/assets/placeholder-solar.svg');
   });
 });
 

@@ -1,6 +1,15 @@
 import { SolarProduct } from '@/lib/solar/products';
 import { categoryOfRow, monthlyInstalment, type SystemCat } from '@/lib/domain.config';
 
+/** Brand logos shipped in `public/content/brands`; other brands get the shared placeholder. */
+const BRAND_MARKS: Record<string, string> = {
+  goodwe: '/content/brands/goodwe.webp',
+  huawei: '/content/brands/huawei.webp',
+  'jinko-solar': '/content/brands/jinko-solar.webp',
+  sigenergy: '/content/brands/sigenergy.webp',
+  solaredge: '/content/brands/solaredge.webp',
+};
+
 export type { SystemCat };
 
 /** Products-namespace labels for the raw `type` a non-system row carries. */
@@ -105,7 +114,7 @@ export function toSystemCard(product: SolarProduct): SystemCard {
     name: product.name,
     model: product.model,
     brand: product.brand,
-    brandMark: `/content/brands/${product.brand.toLowerCase().replace(/\s+/g, '-')}.webp`,
+    brandMark: BRAND_MARKS[product.brand.toLowerCase().replace(/\s+/g, '-')] ?? '/assets/placeholder-solar.svg',
     photo: product.image_url ?? null,
     kind: product.type,
     subCategory: specText(product, 'sub_category') || null,

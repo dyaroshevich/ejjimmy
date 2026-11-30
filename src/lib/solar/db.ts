@@ -10,9 +10,12 @@ export async function getSolarProducts(options: {
   maxPower?: number;
   search?: string;
   supabase?: any;
+  /** Imported Ejjimmy rows live in their own table; the flagship keeps the legacy one. */
+  siteId?: string;
 } = {}): Promise<{ data: SolarProduct[]; count: number }> {
   const client = options.supabase || defaultClient;
-  let query = client.from('solar_products').select('*', { count: 'exact' });
+  const table = options.siteId === 'ejjimmy' ? 'ejjimmy_solar_products' : 'solar_products';
+  let query = client.from(table).select('*', { count: 'exact' });
 
   // Apply filters
   if (options.type) {

@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { getLocale } from 'next-intl/server';
 import { createClient } from '@/lib/supabase-server';
+import { requestSiteId } from '@/lib/tenant-server';
 import { getSolarProducts } from '@/lib/solar/db';
 import { selectLocaleRows } from '@/lib/locale-rows';
 import { toSystemCard } from './systemCard';
@@ -20,7 +21,7 @@ const byGroup = (a: { type: string; power_kw?: number; price_thb?: number }, b: 
 
 async function SystemsFromDatabase() {
   try {
-    const { data } = await getSolarProducts({ limit: 100, supabase: createClient() });
+    const { data } = await getSolarProducts({ limit: 100, siteId: requestSiteId(), supabase: createClient() });
     const rows = selectLocaleRows(data, await getLocale()).sort(byGroup);
     return <SystemsGrid cards={rows.map(toSystemCard)} failed={false} />;
   } catch {

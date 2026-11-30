@@ -45,9 +45,9 @@ export function filterByCategory(rows: ImportedRow[], category: 'all' | 'home' |
   return category === 'all' ? rows : rows.filter((r) => categoryFromRow(r) === category);
 }
 
-/** The photo a card shows: the first of `images`, or the legacy single `image_url`. */
-export function firstImage(row: ImportedRow): string | null {
-  return row.images?.find(Boolean) ?? row.image_url ?? null;
+/** The photo a card shows: the first of `images`, the legacy single URL, then the shared placeholder. */
+export function firstImage(row: ImportedRow): string {
+  return row.images?.find(Boolean) ?? row.image_url ?? '/assets/placeholder-solar.svg';
 }
 
 const priceOf = (row: ImportedRow) => rowPrice(row) ?? 0;
