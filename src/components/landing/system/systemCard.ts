@@ -1,5 +1,6 @@
 import { SolarProduct } from '@/lib/solar/products';
 import { categoryOfRow, monthlyInstalment, type SystemCat } from '@/lib/domain.config';
+import { displayNameTh } from '@/lib/imported-content';
 
 /** Brand logos shipped in `public/content/brands`; other brands get the shared placeholder. */
 const BRAND_MARKS: Record<string, string> = {
@@ -111,7 +112,7 @@ export function toSystemCard(product: SolarProduct): SystemCard {
 
   return {
     id: product.id,
-    name: product.name,
+    name: displayNameTh(product.id, product.name),
     model: product.model,
     brand: product.brand,
     brandMark: BRAND_MARKS[product.brand.toLowerCase().replace(/\s+/g, '-')] ?? '/assets/placeholder-solar.svg',

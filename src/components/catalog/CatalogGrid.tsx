@@ -12,6 +12,8 @@ import {
   type ImportedRow,
 } from '@/lib/catalog';
 
+import { displayNameTh } from '@/lib/imported-content';
+
 const CATS = ['all', 'home', 'business', 'hybrid', 'parts'] as const;
 type Cat = (typeof CATS)[number];
 const CAT_KEY: Record<Cat, string> = {
@@ -66,22 +68,23 @@ export default function CatalogGrid({ rows }: { rows: ImportedRow[] }) {
             {shown.map((row) => {
               const photo = firstImage(row);
               const price = rowPrice(row);
+              const name = displayNameTh(row.id, row.name);
               return (
                 <div className="card product product--rich" key={row.id} data-cat={categoryFromRow(row)}>
-                  <a className="product-photo product-open" href={`/products/${row.id}`} aria-label={`${t('details')}: ${row.name}`}>
+                  <a className="product-photo product-open" href={`/products/${row.id}`} aria-label={`${t('details')}: ${name}`}>
                     <span className="badge" lang="th">{t(CAT_KEY[categoryFromRow(row)])}</span>
                     {photo ? (
                       photo.startsWith('http') ? (
-                        <img className="kit-photo" src={photo} alt={row.name} width={800} height={800} loading="lazy" />
+                        <img className="kit-photo" src={photo} alt={name} width={800} height={800} loading="lazy" />
                       ) : (
-                        <Image className="kit-photo" src={photo} alt={row.name} width={800} height={800} sizes="(min-width: 1100px) 282px, (min-width: 760px) 45vw, 92vw" />
+                        <Image className="kit-photo" src={photo} alt={name} width={800} height={800} sizes="(min-width: 1100px) 282px, (min-width: 760px) 45vw, 92vw" />
                       )
                     ) : null}
                   </a>
                   <div className="product-body">
                     <h3>
                       <a className="product-name" href={`/products/${row.id}`}>
-                        <span lang="th">{row.name}</span>
+                        <span lang="th">{name}</span>
                       </a>
                     </h3>
                     {row.model ? <p className="kit-sub" lang="th">{row.model}</p> : null}

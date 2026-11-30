@@ -115,7 +115,7 @@ export default async function SEOPage({ params }: { params: { slug: string } }) 
     <section className="block block--cream" id="seo-page">
       <div className="wrap">
         <div className="sec-head sec-head--center">
-          <p className="kicker" lang="th">{post.category}</p>
+          {!hasCyrillic(post.category || '') && <p className="kicker" lang="th">{post.category}</p>}
           <h1 lang="th">{post.title}</h1>
         </div>
         <div className="grid2">
