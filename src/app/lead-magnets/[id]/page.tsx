@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { canonicalUrl } from '@/lib/canonical';
 import { sites } from '@/lib/site.config';
 import LeadMagnetForm from '@/components/catalog/LeadMagnetForm';
+import { magnetKeyForId } from '@/lib/imported-keys';
 
 interface ContentKey {
   id: number;
@@ -18,7 +19,7 @@ const loadMagnet = async (id: string) => {
   const { data } = await supabase
     .from('ejjimmy_content_keys')
     .select('*')
-    .eq('key', `lead_magnet_${id}`)
+    .eq('key', magnetKeyForId(id))
     .eq('locale', 'th')
     .eq('site_id', 'ejjimmy')
     .single();
@@ -58,7 +59,7 @@ export default async function LeadMagnetPage({ params }: { params: { id: string 
   const isTripwire = data.is_tripwire === true;
   const price = data.tripwire_price_thb ?? null;
   const marketingTitle = data.marketing_title_th || data.title_th || 'เอกสาร';
-  const key = `lead_magnet_${params.id}`;
+  const key = magnetKeyForId(params.id);
 
   const rows: Array<[string, unknown]> = [
     [t('format'), data.format],

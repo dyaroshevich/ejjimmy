@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { canonicalUrl, roUrl } from '@/lib/canonical';
 import { sites } from '@/lib/site.config';
+import { seoPostSlug } from '@/lib/imported-keys';
 
 interface BlogPost {
   id: number;
@@ -25,7 +26,7 @@ const loadPost = async (slug: string) => {
   const { data } = await supabase
     .from('ejjimmy_blog_posts')
     .select('*')
-    .eq('slug', `/${slug}`)
+    .eq('slug', seoPostSlug(slug))
     .eq('site_id', 'ejjimmy')
     .eq('is_published', true)
     .single();

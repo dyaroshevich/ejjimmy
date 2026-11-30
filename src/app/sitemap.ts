@@ -108,8 +108,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .select('slug, updated_at')
     .eq('is_published', true);
   for (const p of seoRows || []) {
-    // The Ejjimmy SEO landings store the slug with a leading slash under /seo/<slug>.
-    const slug = (p.slug || '').replace(/^\//, '');
+    // The import stores slugs with a leading locale prefix; the public route uses the bare slug.
+    const slug = (p.slug || '').replace(/^\/th\//, '').replace(/^\/+/, '');
     if (!slug) continue;
     entries.push({ url: `${SITE}/seo/${slug}`, lastModified: new Date(p.updated_at || now), changeFrequency: 'monthly', priority: 0.6 });
   }
@@ -120,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .eq('locale', 'th')
     .like('key', 'lead_magnet_%');
   for (const m of magnets || []) {
-    const id = (m.key || '').replace(/^lead_magnet_/, '');
+    const id = (m.key || '').replace(/^lead_magnet_/i, '');
     if (!id) continue;
     entries.push({ url: `${SITE}/lead-magnets/${id}`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 });
   }
