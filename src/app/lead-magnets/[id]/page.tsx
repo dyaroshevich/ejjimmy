@@ -6,6 +6,7 @@ import { canonicalUrl } from '@/lib/canonical';
 import { sites } from '@/lib/site.config';
 import LeadMagnetForm from '@/components/catalog/LeadMagnetForm';
 import { magnetKeyForId } from '@/lib/imported-keys';
+import { hasCyrillic } from '@/lib/imported-content';
 
 interface ContentKey {
   id: number;
@@ -34,13 +35,13 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 
   const data = contentKey.value as any;
-  const title = data.marketing_title_th || data.title_th || 'เอกสาร';
+  const title = data.title_th || 'เอกสาร';
   const isTripwire = data.is_tripwire;
   const price = data.tripwire_price_thb;
 
   return {
     title: isTripwire && price ? `${title} — ${price}฿` : title,
-    description: data.notes || data.format || '',
+    description: data.title_th || '',
     alternates: {
       canonical: canonicalUrl(sites.ejjimmy, `/lead-magnets/${params.id}`),
     },
@@ -58,9 +59,10 @@ export default async function LeadMagnetPage({ params }: { params: { id: string 
   const data = contentKey.value as any;
   const isTripwire = data.is_tripwire === true;
   const price = data.tripwire_price_thb ?? null;
-  const marketingTitle = data.marketing_title_th || data.title_th || 'เอกสาร';
+  const marketingTitle = data.title_th || 'เอกสาร';
   const key = magnetKeyForId(params.id);
 
+  const visible = (value: unknown) => Boolean(value) && !hasCyrillic(String(value));
   const rows: Array<[string, unknown]> = [
     [t('format'), data.format],
     [t('pages'), data.pages],
@@ -80,12 +82,12 @@ export default async function LeadMagnetPage({ params }: { params: { id: string 
           <div className="card">
             <h3>{t('benefits')}</h3>
             <p className="text-lg text-muted" lang="th">
-              {data.notes || data.format || ''}
+              {visible(data.notes) ? data.notes : t('freeNote')}
             </p>
 
             <div className="mt-6 space-y-3">
               {rows
-                .filter(([, value]) => Boolean(value))
+                .filter(([, value]) => visible(value))
                 .map(([label, value]) => (
                   <div className="flex items-start gap-2" key={label}>
                     <span className="text-orange-500">✓</span>
@@ -96,7 +98,7 @@ export default async function LeadMagnetPage({ params }: { params: { id: string 
                 ))}
             </div>
 
-            {data.trigger && (
+            {visible(data.trigger) && (
               <div className="mt-6 p-4 bg-orange-50 rounded-lg border border-orange-100">
                 <p className="text-sm font-medium text-orange-800" lang="th">
                   <span className="font-bold">{t('why')}:</span> {data.trigger}

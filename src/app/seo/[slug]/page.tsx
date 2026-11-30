@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { canonicalUrl, roUrl } from '@/lib/canonical';
 import { sites } from '@/lib/site.config';
 import { seoPostSlug } from '@/lib/imported-keys';
+import { hasCyrillic } from '@/lib/imported-content';
 
 interface BlogPost {
   id: number;
@@ -103,7 +104,7 @@ export default async function SEOPage({ params }: { params: { slug: string } }) 
               );
             }
           }
-          if (line.trim()) return <p key={i}>{line}</p>;
+          if (line.trim() && !hasCyrillic(line)) return <p key={i}>{line}</p>;
           return null;
         })}
       </div>
