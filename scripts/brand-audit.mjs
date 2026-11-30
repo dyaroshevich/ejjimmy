@@ -34,6 +34,7 @@ const RULE_ALLOW = {
   // in prose: the id is the key, and there is no other way to name that entry.
   'src/lib/__tests__/tenant.test.ts': ['brand'],
   'src/lib/__tests__/admin-nav.test.ts': ['brand'],
+  'src/lib/__tests__/solar-products-table.test.ts': ['brand'],
 };
 
 const RULES = [
