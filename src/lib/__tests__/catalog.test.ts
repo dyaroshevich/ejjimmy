@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { categoryOfRow } from '@/lib/domain.config';
+import { PRODUCT_IMAGES } from '@/lib/product-images';
 import {
   categoryFromRow,
   filterByCategory,
   firstImage,
   groupRows,
+  productImage,
   type ImportedRow,
 } from '@/lib/catalog';
 
@@ -56,6 +60,22 @@ describe('firstImage', () => {
   it('falls back to image_url, then to the shared solar placeholder instead of an empty white frame', () => {
     expect(firstImage(row({ image_url: '/legacy.webp' }))).toBe('/legacy.webp');
     expect(firstImage(row())).toBe('/assets/placeholder-solar.svg');
+  });
+});
+
+describe('productImage', () => {
+  it('prefers the row’s own photo, then the bundled map, then null', () => {
+    expect(productImage(row({ id: 'INV-DEYE-5', images: ['/db.webp'] }))).toBe('/db.webp');
+    expect(productImage(row({ id: 'INV-DEYE-5' }))).toBe('/content/products/inv-deye-5/main.webp');
+    expect(productImage(row())).toBeNull();
+  });
+});
+
+describe('PRODUCT_IMAGES', () => {
+  it('points only at files that exist under public/', () => {
+    for (const [id, { src }] of Object.entries(PRODUCT_IMAGES)) {
+      expect(`${id} ${src} ${existsSync(path.join(process.cwd(), 'public', src))}`).toBe(`${id} ${src} true`);
+    }
   });
 });
 

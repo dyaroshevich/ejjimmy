@@ -1,4 +1,5 @@
 import { categoryOfRow } from '@/lib/domain.config';
+import { PRODUCT_IMAGES } from '@/lib/product-images';
 
 // The Ejjimmy import carries `kind`/`category` as Russian labels and a `spec` string where the template's
 // card expects `type`/`image_url`. These are the rules the storefront must apply before a card is drawn,
@@ -45,9 +46,14 @@ export function filterByCategory(rows: ImportedRow[], category: 'all' | 'home' |
   return category === 'all' ? rows : rows.filter((r) => categoryFromRow(r) === category);
 }
 
-/** The photo a card shows: the first of `images`, the legacy single URL, then the shared placeholder. */
+/** The row's own photo, or the bundled one, or null when neither exists. */
+export function productImage(row: ImportedRow): string | null {
+  return row.images?.find(Boolean) ?? row.image_url ?? PRODUCT_IMAGES[row.id]?.src ?? null;
+}
+
+/** The photo a card shows: the row's own, the bundled file, then the shared placeholder. */
 export function firstImage(row: ImportedRow): string {
-  return row.images?.find(Boolean) ?? row.image_url ?? '/assets/placeholder-solar.svg';
+  return productImage(row) ?? '/assets/placeholder-solar.svg';
 }
 
 const priceOf = (row: ImportedRow) => rowPrice(row) ?? 0;

@@ -1,8 +1,10 @@
 import { createClient } from '@/lib/supabase-server';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { canonicalUrl } from '@/lib/canonical';
+import { firstImage } from '@/lib/catalog';
 import { sites } from '@/lib/site.config';
 
 interface Product {
@@ -71,6 +73,17 @@ export default async function ProductPage({ params }: { params: { id: string } }
         <div className="sec-head sec-head--center">
           <p className="kicker">{t('kicker')}</p>
           <h1 lang="th">{p.name}</h1>
+        </div>
+
+        <div className="product-detail-photo">
+          <Image
+            src={firstImage(p)}
+            alt={p.model ? `${p.name} — ${p.model}` : p.name}
+            width={1200}
+            height={900}
+            sizes="(min-width: 900px) 640px, 92vw"
+            priority
+          />
         </div>
 
         <div className="grid2">
