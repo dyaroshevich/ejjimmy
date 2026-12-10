@@ -7,6 +7,7 @@ import {
   filterByCategory,
   firstImage,
   groupRows,
+  packagePrice,
   productImage,
   type ImportedRow,
 } from '@/lib/catalog';
@@ -68,6 +69,27 @@ describe('productImage', () => {
     expect(productImage(row({ id: 'INV-DEYE-5', images: ['/db.webp'] }))).toBe('/db.webp');
     expect(productImage(row({ id: 'INV-DEYE-5' }))).toBe('/content/products/inv-deye-5/main.webp');
     expect(productImage(row())).toBeNull();
+  });
+});
+
+describe('packagePrice', () => {
+  it('drops a per-kWh tariff that is not a package price', () => {
+    // SYS-14 is a PPA service row: 2.5 ฿/kWh used to render as "starting from ฿3".
+    expect(packagePrice('system', 2.5)).toBeNull();
+    expect(packagePrice('system', 41000)).toBe(41000);
+    // A cheap accessory is a real price, not a tariff.
+    expect(packagePrice('part', 350)).toBe(350);
+    expect(packagePrice('system', null)).toBeNull();
+  });
+});
+
+describe('groupRows', () => {
+  it('puts the systems with a real photo ahead of the ones showing the placeholder', () => {
+    const rows = groupRows([
+      row({ id: 'SYS-08', type: 'system', power_kw: 1, price_thb: 45000 }),
+      row({ id: 'SYS-01', type: 'system', power_kw: 5, price_thb: 120000 }),
+    ]);
+    expect(rows.map((r) => r.id)).toEqual(['SYS-01', 'SYS-08']);
   });
 });
 

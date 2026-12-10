@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase-server';
 import { requestSiteId } from '@/lib/tenant-server';
 import { getSolarProducts } from '@/lib/solar/db';
 import { selectLocaleRows } from '@/lib/locale-rows';
+import { productImage, type ImportedRow } from '@/lib/catalog';
 import { toSystemCard } from './systemCard';
 import SystemsGrid from './SystemsGrid';
 import SystemAssemblyIllustration from './SystemAssemblyIllustration';
@@ -14,7 +15,10 @@ const bySize = (a: { power_kw?: number; price_thb?: number }, b: { power_kw?: nu
 /** Systems first by kW, then the parts shelf by price — the pills filter either way. */
 const byGroup = (a: { type: string; power_kw?: number; price_thb?: number }, b: { type: string; power_kw?: number; price_thb?: number }) => {
   const group = (r: typeof a) => (r.type === 'system' ? 0 : 1);
-  return group(a) - group(b) || (a.type === 'system'
+  // Cards with a real photo lead their group: the first page of the shelf is what a visitor sees,
+  // and nine of fifteen systems still have no shot of their own.
+  const shot = (r: typeof a) => (productImage(r as ImportedRow) ? 0 : 1);
+  return group(a) - group(b) || shot(a) - shot(b) || (a.type === 'system'
     ? bySize(a, b)
     : (a.price_thb ?? 0) - (b.price_thb ?? 0));
 };

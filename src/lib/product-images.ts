@@ -17,4 +17,11 @@ export const PRODUCT_IMAGES: Record<string, { src: string; credit: string }> = {
   'BOS-METER-GM3K': { src: '/content/products/smart-meter-goodwe-3ph/main.webp', credit: 'legacy catalog' },
   'CAB-MC4': { src: '/content/products/mc4-connector-set/main.webp', credit: 'legacy catalog' },
   'MNT-CPAC': { src: '/content/products/mounting-cpac/main.webp', credit: 'legacy catalog' },
+  // Systems have no product shots — these are real Ejjimmy installations of the same class.
+  'SYS-01': { src: '/images/crew/roof-1103.jpg', credit: 'installation photo: Ejjimmy crew' },
+  'SYS-02': { src: '/images/crew/roof-1904.jpg', credit: 'installation photo: Ejjimmy crew' },
+  'SYS-03': { src: '/images/crew/crew-inverter.jpg', credit: 'installation photo: Ejjimmy crew' },
+  'SYS-07': { src: '/images/crew/batt-0584.jpg', credit: 'installation photo: Ejjimmy crew' },
+  'SYS-11': { src: '/images/crew/sigen-batt.webp', credit: 'installation photo: Ejjimmy crew' },
+  'SYS-12': { src: '/content/products/ev-wb-22/main.webp', credit: 'press-kit: wallbox.com' },
 };

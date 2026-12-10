@@ -71,6 +71,11 @@ const nextConfig = {
   distDir: process.env.NEXT_EJJIMMY_DIST_DIR ?? ".next",
   images: {
     formats: ["image/avif", "image/webp"],
+    // The shared placeholder and the house-brand mark are SVGs; without this the optimizer
+    // answers 400 and every card without a photo renders as an empty white box.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "inline",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; sandbox;",
     remotePatterns: [
       {
         protocol: "https",

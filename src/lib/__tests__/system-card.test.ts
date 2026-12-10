@@ -23,3 +23,25 @@ describe('toSystemCard brand mark', () => {
     expect(toSystemCard(product('Ejjimmy Solar')).brandMark).toBe('/assets/placeholder-solar.svg');
   });
 });
+
+// Nine of the fifteen systems had no photo at all, so the card drew an empty white panel.
+describe('toSystemCard photo', () => {
+  const product = (id: string): SolarProduct => ({
+    id,
+    name: 'x',
+    brand: 'Ejjimmy Solar',
+    model: '',
+    type: 'system',
+    specifications: {},
+    created_at: '',
+    updated_at: '',
+  });
+
+  it('uses the bundled installation shot when one exists', () => {
+    expect(toSystemCard(product('SYS-01')).photo).toBe('/images/crew/roof-1103.jpg');
+  });
+
+  it('falls back to the placeholder, never to null', () => {
+    expect(toSystemCard(product('SYS-08')).photo).toBe('/assets/placeholder-solar.svg');
+  });
+});

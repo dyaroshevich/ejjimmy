@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { canonicalUrl } from '@/lib/canonical';
+import { packagePrice } from '@/lib/catalog';
 import { sites } from '@/lib/site.config';
 
 interface System {
@@ -78,7 +79,7 @@ export default async function SystemPage({ params }: { params: { id: string } })
               {s.category && <li>{t('segment')}: <span lang="th">{s.category}</span></li>}
               {s.power_kw && <li>{t('power')}: {s.power_kw} kW</li>}
               {s.capacity_kwh && <li>{t('capacity')}: {s.capacity_kwh} kWh</li>}
-              {s.price_thb && <li>{t('price')}: {money(s.price_thb)}</li>}
+              {packagePrice(s.type, s.price_thb) && <li>{t('price')}: {money(packagePrice(s.type, s.price_thb)!)}</li>}
               {spec.grid_type && <li>{t('gridType')}: <span lang="th">{spec.grid_type}</span></li>}
               {spec.confidence && <li>{t('dataConfidence')}: <span lang="th">{spec.confidence}</span></li>}
             </ul>

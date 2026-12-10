@@ -1,17 +1,16 @@
-<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product image coming soon">
-  <rect width="800" height="600" fill="#ffffff"/>
-  <g stroke="#ff8a00" stroke-opacity="0.38" stroke-width="5" stroke-linejoin="round">
-    <rect x="270" y="170" width="260" height="150" rx="10"/>
-    <path d="M270 220h260M270 270h260M357 170v150M443 170v150"/>
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ยังไม่มีรูปสินค้า">
+  <rect width="800" height="600" rx="28" fill="#EEF2F7"/>
+  <g transform="translate(400 235)">
+    <circle cx="196" cy="-126" r="30" fill="#FDBA74"/>
+    <circle cx="196" cy="-126" r="48" stroke="#FDBA74" stroke-width="7" stroke-opacity="0.45"/>
+    <rect x="-170" y="-108" width="340" height="204" rx="16" fill="#FFFFFF" stroke="#F97316" stroke-width="9"/>
+    <path d="M-170 -44h340M-170 26h340M-56 -108v204M56 -108v204" stroke="#F97316" stroke-width="7" stroke-opacity="0.5"/>
+    <path d="M-128 96v34M0 96v34M128 96v34" stroke="#94A3B8" stroke-width="10" stroke-linecap="round"/>
   </g>
-  <g stroke="#ff8a00" stroke-opacity="0.38" stroke-width="5" stroke-linecap="round">
-    <path d="M400 128v-22M400 362v22M246 245h-22M554 245h22M291 136l-16-16M509 354l16 16M509 136l16-16M291 354l-16 16"/>
-  </g>
-  <circle cx="400" cy="245" r="26" fill="#ff8a00" fill-opacity="0.12"/>
-  <text x="400" y="432" text-anchor="middle" fill="#ff8a00" fill-opacity="0.7" style="font-family: sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 0.28em;">
-    EJJIMMY SOLAR
+  <text x="400" y="452" text-anchor="middle" fill="#475569" style="font-family: 'Noto Sans Thai', sans-serif; font-size: 36px; font-weight: 700">
+    ยังไม่มีรูปสินค้า
   </text>
-  <text x="400" y="472" text-anchor="middle" fill="#64748b" fill-opacity="0.8" style="font-family: sans-serif; font-size: 19px; font-weight: 500;">
-    ภาพประกอบสินค้า
+  <text x="400" y="500" text-anchor="middle" fill="#94A3B8" style="font-family: sans-serif; font-size: 23px; font-weight: 600; letter-spacing: 0.24em">
+    EJJIMMY SOLAR
   </text>
 </svg>
